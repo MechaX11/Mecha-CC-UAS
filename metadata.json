@@ -1,0 +1,6 @@
+{
+  "name": "MechaStorage",
+  "description": "Aplikasi penyimpanan cloud akademik terpusat untuk mengelola bucket, struktur folder, unggah dan pratinjau dokumen, pencarian lintas bucket, serta riwayat aktivitas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
