@@ -64,7 +64,7 @@ const upload = multer({
   },
 });
 
-async function startServer() {
+export async function createApp() {
   await initializeStorageAndSeed();
 
   const app = express();
@@ -463,6 +463,12 @@ async function startServer() {
     next(err);
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = await createApp();
+
   // --- Vite Dev Middleware or Static Prod Serving ---
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
@@ -484,7 +490,9 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start MechaStorage server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start MechaStorage server:', err);
+    process.exit(1);
+  });
+}

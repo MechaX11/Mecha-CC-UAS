@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type {
   ActivityAction,
@@ -79,7 +80,9 @@ interface DatabaseSchema {
   seeded: boolean;
 }
 
-const STORAGE_ROOT = path.resolve(process.cwd(), 'storage');
+const STORAGE_ROOT = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'mechastorage')
+  : path.resolve(process.cwd(), 'storage');
 export const BUCKETS_ROOT = path.resolve(STORAGE_ROOT, 'buckets');
 const METADATA_PATH = path.resolve(STORAGE_ROOT, 'metadata.json');
 

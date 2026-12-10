@@ -15,8 +15,12 @@ interface SessionPayload {
 }
 
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
-const SESSION_SECRET = process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16
-  ? process.env.SESSION_SECRET
+const configuredSessionSecret = process.env.SESSION_SECRET?.trim();
+if (process.env.NODE_ENV === 'production' && (!configuredSessionSecret || configuredSessionSecret.length < 16)) {
+  throw new Error('SESSION_SECRET must be configured with at least 16 characters in production.');
+}
+const SESSION_SECRET = configuredSessionSecret && configuredSessionSecret.length >= 16
+  ? configuredSessionSecret
   : crypto.randomBytes(32).toString('hex');
 
 const revokedTokens = new Set<string>();
